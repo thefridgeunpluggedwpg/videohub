@@ -1,0 +1,10 @@
+ts	id	event	commit	hash	note	result
+2026-12-08T05:32:24Z	prompts-silent-anchored	add	no-commit	3f91f936c088ffb6	Every video prompt names each anchor at its exact time and says no music, no sound effects, no dialogue and no captions; SFX cues never appear in a video prompt	unchecked
+2026-12-08T05:32:28Z	prompts-silent-anchored	run	no-commit	3f91f936c088ffb6	exit 0, 0 s	holds
+2026-12-08T05:32:33Z	prompts-silent-anchored	run	no-commit	3f91f936c088ffb6	exit 0, 0 s	holds
+2026-12-08T05:33:05Z	app-flow	add	no-commit	8e18e5ce53e3ae61	At phone size the full flow works: prompts generate, every Copy puts the exact prompt text on the clipboard, swipe never deletes without a tap, projects and presets survive a reload, the PWA works offline	unchecked
+2026-12-08T05:33:05Z	app-flow	run	no-commit	8e18e5ce53e3ae61	exit 0, 17.4 s	holds
+2026-12-08T05:33:23Z	waived-app-css	waive	no-commit		layout, tokens and sample copy; nothing to state beyond the Hallmark lint and the e2e screenshots	waived
+2026-12-08T05:33:23Z	waived-tokens-css	waive	no-commit		layout, tokens and sample copy; nothing to state beyond the Hallmark lint and the e2e screenshots	waived
+2026-12-08T05:33:23Z	waived-base-css	waive	no-commit		layout, tokens and sample copy; nothing to state beyond the Hallmark lint and the e2e screenshots	waived
+2026-12-08T05:33:23Z	waived-sample-js	waive	no-commit		layout, tokens and sample copy; nothing to state beyond the Hallmark lint and the e2e screenshots	waived

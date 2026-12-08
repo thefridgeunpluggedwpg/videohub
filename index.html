@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VideoHub 3 · Hammer and Pixel Studios</title>
+  <meta name="description" content="Plan a Grok Imagine video the keyframe way: storyboard, keyframe image prompts, a silent base clip and extension prompts, with a sound cue sheet for post. Everything stays on your device.">
+  <meta name="theme-color" content="#0a1129">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VideoHub">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <svg class="visually-hidden" aria-hidden="true">
+    <defs>
+      <symbol id="i-cast" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 12.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 20c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><path d="M3 5h8v6H3zM13 5h8v6h-8zM3 13h8v6H3zM13 13h8v6h-8z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-frames" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 8h2v2h-2z" fill="currentColor"/></symbol>
+      <symbol id="i-base" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-extend" viewBox="0 0 24 24"><path d="M3 7h6v10H3zM9 12h11M16 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-post" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><path d="M5 7h14v13H5zM7 4h10M9 11h6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M4 14v7h16v-7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-mark" viewBox="0 0 512 512"><path d="M120 176V120h56M336 120h56v56M392 336v56h-56M176 392h-56v-56" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="square"/><path d="M160 312h192" stroke="currentColor" stroke-opacity=".35" stroke-width="16"/><path class="mark-fill" d="M184 200h48v64h-48z"/><path class="mark-line" d="M208 264v64M208 312h144" stroke-width="16"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="bar">
+      <div class="topbar__row">
+        <div class="mark">
+          <svg aria-hidden="true"><use href="#i-mark"/></svg>
+          <span class="mark__name">VideoHub</span>
+          <span class="mark__ver" id="ver">3.0.0 · live</span>
+        </div>
+        <button class="btn btn--ghost btn--icon" id="btnExport" aria-label="Export everything"><svg aria-hidden="true"><use href="#i-export"/></svg></button>
+        <button class="btn btn--secondary" id="btnLibrary"><svg aria-hidden="true"><use href="#i-library"/></svg>Library</button>
+      </div>
+      <div id="updateSlot"></div>
+      <div class="ruler" id="ruler" aria-label="Base clip timeline"></div>
+    </div>
+  </header>
+
+  <main class="app" id="main" tabindex="-1">
+    <noscript><p class="empty">VideoHub needs JavaScript turned on.</p></noscript>
+    <div id="view"></div>
+    <footer class="foot">
+      <span id="footVer">VideoHub 3.0.0, live channel</span>
+      <span>Made by Hammer and Pixel Studios</span>
+      <span>Your projects and images stay on this device. Nothing is sent to a server.</span>
+      <span>Prompts are a starting point; results vary from run to run.</span>
+    </footer>
+  </main>
+
+  <nav class="tabs" aria-label="Steps">
+    <div class="tabs__row" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="cast" aria-selected="false"><svg aria-hidden="true"><use href="#i-cast"/></svg>Cast</button>
+      <button class="tab" role="tab" data-tab="board" aria-selected="false"><svg aria-hidden="true"><use href="#i-board"/></svg>Board</button>
+      <button class="tab" role="tab" data-tab="frames" aria-selected="false"><svg aria-hidden="true"><use href="#i-frames"/></svg>Frames</button>
+      <button class="tab" role="tab" data-tab="base" aria-selected="false"><svg aria-hidden="true"><use href="#i-base"/></svg>Base</button>
+      <button class="tab" role="tab" data-tab="extend" aria-selected="false"><svg aria-hidden="true"><use href="#i-extend"/></svg>Extend</button>
+      <button class="tab" role="tab" data-tab="post" aria-selected="false"><svg aria-hidden="true"><use href="#i-post"/></svg>Post</button>
+    </div>
+  </nav>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet__inner" id="sheetBody"></div></dialog>
+  <input type="file" id="fileImg" accept="image/*" hidden>
+  <input type="file" id="fileJson" accept="application/json,.json" hidden>
+  <div id="toastSlot" aria-live="polite"></div>
+
+  <script src="vendor/Sortable.min.js"></script>
+  <script src="prompts.js"></script>
+  <script src="sample.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

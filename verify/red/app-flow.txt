@@ -1,0 +1,5 @@
+Seeded defect in a throwaway copy: Copy button copies only the first 40 characters of the prompt
+NOT OK 16 keyframe 1 prompt copies exactly 
+NOT OK 24 extension prompt copies exactly 
+FAILED 2 of 44
+FAIL app-flow: copied text did not match the prompt

@@ -1,0 +1,10 @@
+Seeded defect in a throwaway copy: removed 'no music, no sound effects, ' from AUDIO_RULE in prompts.js
+ok 1 anchors land every 2 s for 5 keyframes
+node:assert:885
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no music/i. Input:
+
+'MASTER CONSISTENCY LOCK: 100% fidelity to @image1–@image2. Identical face, hair, outfit, proportions, lighting, environment and style in every frame. No morphing, no drift.\n' +
+FAIL prompts-silent-anchored: video prompts lost the no-music / no-SFX rule
